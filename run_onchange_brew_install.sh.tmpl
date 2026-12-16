@@ -1,19 +1,40 @@
 #!/bin/sh
+set -e
 
 {{ if eq .chezmoi.os "darwin" }}
-brew install curl
-brew install emacs
-brew install git
-brew install llvm
-brew install lmod
-brew install neofetch
-brew install ninja
-brew install vim
-brew install wget
-brew install zsh
+# chezmoi runs this script with a non-login shell, so Homebrew may not be on PATH.
+if ! command -v brew >/dev/null 2>&1; then
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [ -x "$b" ] && eval "$("$b" shellenv)" && break
+  done
+fi
+if ! command -v brew >/dev/null 2>&1; then
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [ -x "$b" ] && eval "$("$b" shellenv)" && break
+  done
+fi
+
+brew update
+brew install curl emacs git llvm lmod neofetch ninja vim wget zsh
 {{ end }}
 
-sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-export ZSH_CUSTOM=$HOME/.oh-my-zsh/custom
-git clone https://github.com/zsh-users/zsh-autosuggestions.git $ZSH_CUSTOM/plugins/zsh-autosuggestions
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git $ZSH_CUSTOM/plugins/zsh-syntax-highlighting
+# oh-my-zsh (unattended: keep chezmoi's .zshrc, don't switch shells or start zsh)
+if [ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]; then
+  # The installer refuses to run if ~/.oh-my-zsh exists (e.g. only custom/ from a failed run).
+  if [ -d "$HOME/.oh-my-zsh" ]; then
+    mv "$HOME/.oh-my-zsh" "$HOME/.oh-my-zsh.partial.$$"
+  fi
+  RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+  rm -rf "$HOME/.oh-my-zsh.partial.$$"
+fi
+
+ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
+for repo in zsh-autosuggestions zsh-syntax-highlighting; do
+  if [ -d "$ZSH_CUSTOM/plugins/$repo/.git" ]; then
+    git -C "$ZSH_CUSTOM/plugins/$repo" pull --ff-only || true
+  else
+    git clone "https://github.com/zsh-users/$repo.git" "$ZSH_CUSTOM/plugins/$repo"
+  fi
+done
