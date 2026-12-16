@@ -29,7 +29,7 @@ export PATH=$(brew --prefix llvm)/bin:$PATH
 # Specific MPI configuration on darwin. ########################################
 export PMIX_MCA_gds=hash
 export OMPI_MCA_btl=vader,self
-
+# Set PATH. ####################################################################
 export PATH=/Users/jvanhare/.local/bin:$PATH
 export PATH=$WKDIR/bin:$PATH
 

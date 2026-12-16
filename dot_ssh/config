@@ -1,8 +1,3 @@
-# Added by OrbStack: 'orb' SSH host for Linux machines
-# This only works if it's at the top of ssh_config (before any Host blocks).
-# This won't be added again if you remove it.
-Include ~/.orbstack/ssh/config
-
 # INRIA bastion. ###############################################################
 Host ssh-sif
 ForwardAgent yes
@@ -23,7 +18,7 @@ ForwardX11 yes
 User jvanhare
 ProxyCommand ssh -A -l jvanhare ssh.plafrim.fr -W plafrim:22
 
-# INRIA Grid5k #################################################################
+# INRIA Grid5k. ################################################################
 Host g5k
 User jvanhare
 Hostname access.grid5000.fr
@@ -34,10 +29,11 @@ User jvanhare
 ProxyCommand ssh g5k -W "$(basename %h .g5k):%p"
 ForwardAgent no
 
+# CINES Adastra ################################################################
 Host adastra
-    HostName adastra.cines.fr
-    User jvanharen
-    ProxyJump jvanhare@ssh-mc-ext.inria.fr
-    IdentityFile ~/.ssh/id_ed25519
+HostName adastra.cines.fr
+User jvanharen
+ProxyJump jvanhare@ssh-mc-ext.inria.fr
+IdentityFile ~/.ssh/id_ed25519
 
 # EOF. #########################################################################

@@ -2,7 +2,7 @@
 	name = Julien Vanharen
 	email = julien.vanharen@inria.fr
 [pull]
-  rebase = false
+    rebase = false
 [init]
 	defaultBranch = master
 [url "git@github.com:"]

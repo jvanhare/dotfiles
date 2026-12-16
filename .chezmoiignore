@@ -1,6 +1,5 @@
 LICENSE
 README.md
 {{- if ne .chezmoi.os "darwin" }}
-.ssh/config     # Only manage SSH config on heimdall.
-.ssh/id_rsa.pub # Only manage SSH public key on heimdall.
+.ssh/config     # Only manage SSH config on darwin.
 {{- end }}
