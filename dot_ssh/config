@@ -38,6 +38,7 @@ IdentityFile ~/.ssh/id_ed25519
 
 # Ouranos container ############################################################
 Host ouranos
+ForwardAgent yes
 User jvanhare
 HostKeyAlias ouranos
 ProxyCommand nc $(container machine inspect ouranos | plutil -extract 0.ipAddress raw -o - -) 22
