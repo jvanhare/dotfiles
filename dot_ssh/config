@@ -36,4 +36,10 @@ User jvanharen
 ProxyJump jvanhare@ssh-mc-ext.inria.fr
 IdentityFile ~/.ssh/id_ed25519
 
+# Ouranos container ############################################################
+Host ouranos
+User jvanhare
+HostKeyAlias ouranos
+ProxyCommand nc $(container machine inspect ouranos | plutil -extract 0.ipAddress raw -o - -) 22
+
 # EOF. #########################################################################
